@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pecuária do Futuro: Leite e Sustentabilidade</title>
+    <style>
+        /* --- ESTILOS CSS --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f7f9fc;
+            color: #2c3e50;
+            scroll-behavior: smooth;
+        }
+
+        /* Capa Impactante (Hero Banner) */
+        .hero-banner {
+            background-image: url('https://images.unsplash.com/photo-1570042225831-d98fa7577f1e?w=1200');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero-overlay {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 800px;
+            color: #ffffff;
+            border: 2px solid #00bcd4;
+            margin: 0 20px;
+        }
+
+        .hero-overlay h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #00bcd4;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .hero-overlay p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .btn-principal {
+            background-color: #ff5722;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            transition: 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 87, 34, 0.4);
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-principal:hover {
+            background-color: #e64a19;
+            transform: scale(1.05);
+        }
+
+        /* Conteúdo Geral */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: #00796b;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        /* Grid de Imagens */
+        .grid-imagens {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card-imagem {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .card-imagem:hover {
+            transform: translateY(-10px);
+        }
+
+        .card-imagem img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .card-imagem h3 {
+            padding: 15px 15px 5px 15px;
+            color: #00796b;
+        }
+
+        .card-imagem p {
+            padding: 0 15px 20px 15px;
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        hr {
+            border: 0;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #00bcd4, transparent);
+            margin: 60px 0;
+        }
+
+        /* Seção do Quiz */
+        .quiz-section {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-left: 10px solid #00bcd4;
+        }
+
+        .quiz-section p {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        #alternativas-box {
+            margin-top: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn-opcao {
+            background-color: #f9f9f9;
+            border: 2px solid #e0e0e0;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: left;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #333;
+        }
+
+        .btn-opcao:hover {
+            background-color: #e0f7fa;
+            border-color: #00bcd4;
+        }
+
+        .correta {
+            background-color: #b2dfdb !important;
+            border-color: #00796b !important;
+            color: #004d40 !important;
+            font-weight: bold;
+        }
+
+        .errada {
+            background-color: #ffcdd2 !important;
+            border-color: #c62828 !important;
+            color: #b71c1c !important;
+        }
+
+        .btn-proximo {
+            margin-top: 25px;
+            background-color: #00796b;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+
+        .btn-proximo:hover {
+            background-color: #004d40;
+        }
+
+        .oculto {
+            display: none;
+        }
+
+        #resultado-box {
+            text-align: center;
+            padding: 20px;
+        }
+
+        #resultado-box h3 {
+            font-size: 2rem;
+            color: #00796b;
+            margin-bottom: 15px;
+        }
+
+        #placar-texto {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+
+        footer {
+            background-color: #004d40;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 60px;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero-banner">
+        <div class="hero-overlay">
+            <h1>Pecuária de Precisão</h1>
+            <p>Como os chips, os robôs e o manejo sustentável trazem mais bem-estar para as vacas leiteiras e eficiência para a produção de alimentos.</p>
+            <a href="#conteudo" class="btn-principal">Ver a Tecnologia</a>
+        </div>
+    </header>
+
+    <main id="conteudo" class="container">
+        <section class="intro-tech">
+            <h2>Tecnologia e Cuidado no Campo</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 30px auto; font-size: 1.1rem; line-height: 1.6;">
+                A pecuária leiteira moderna utiliza a tecnologia para monitorar a saúde de cada animal individualmente, garantindo conforto e reduzindo impactos ambientais.
+            </p>
+            
+            <div class="grid-imagens">
+                <div class="card-imagem">
+                    <img src="https://images.unsplash.com/photo-1543314616-5203b308b045?w=500" alt="Vacas com coleiras inteligentes">
+                    <h3>Coleiras e Brincos Inteligentes</h3>
+                    <p>Sensores que monitoram os batimentos, a ruminação e a temperatura das vacas 24 horas por dia, avisando o produtor se o animal precisar de cuidados.</p>
+                </div>
+                <div class="card-imagem">
+                    <img src="https://images.unsplash.com/photo-1595190477140-57b10a2ca399?w=500" alt="Ordenha robotizada">
+                    <h3>Ordenha Robotizada</h3>
+                    <p>Sistemas automáticos onde a própria vaca decide a hora de ser ordenhada. O robô faz a limpeza e analisa a qualidade do leite instantaneamente.</p>
+                </div>
+                <div class="card-imagem">
+                    <img src="https://images.unsplash.com/photo-1516467508483-a7212febe31a?w=500" alt="Pastagem rotacionada">
+                    <h3>Pasto Rotacionado e Biodigestores</h3>
+                    <p>Divisão do pasto para a grama se recuperar rápido e o uso de biodigestores que transformam os dejetos do gado em energia limpa e adubo.</p>
+                </div>
+            </div>
+        </section>
+
+        <hr>
+
+        <section class="quiz-section">
+            <h2>Desafio Pecuária Tech</h2>
+            <p>Você conhece as inovações que protegem as vacas e o meio ambiente? Teste agora!</p>
+            
+            <div id="quiz-container">
+                <div id="pergunta-box">
+                    <h3 id="pergunta-texto" style="font-size: 1.3rem; color: #333;">Carregando pergunta...</h3>
+                    <div id="alternativas-box">
+                        </div>
+                </div>
+                
+                <button id="btn-proximo" class="btn-proximo oculto">Próxima Pergunta</button>
+                
+                <div id="resultado-box" class="oculto">
+                    <h3>Quiz Concluído!</h3>
+                    <p id="placar-texto"></p>
+                    <button onclick="reiniciarQuiz()" class="btn-principal">Jogar Novamente</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 - Pecuária do Futuro. Produção Leiteira Inteligente e Sustentável.</p>
+    </footer>
+
+    <script>
+        const perguntas = [
+            {
+                pergunta: "Para que servem os brincos e coleiras eletrônicas usados nas vacas?",
+                alternativas: [
+                    "Apenas para enfeitar o animal e deixá-lo mais bonito.",
+                    "Para rastrear a saúde, ruminação e comportamento do animal em tempo real.",
+                    "Para guiar o gado de volta ao curral por controle remoto."
+                ],
+                correta: 1
+            },
+            {
+                pergunta: "Como funciona o sistema de ordenha robotizada voluntária?",
+                alternativas: [
+                    "O robô vai até o pasto e obriga os animais a irem para o curral.",
+                    "A própria vaca entra na cabine de ordenha por vontade própria quando sente necessidade.",
+                    "Os produtores precisam amarrar as vacas para o robô funcionar."
+                ],
+                correta: 1
+            },
+            {
+                pergunta: "O que uma fazenda sustentável faz com os dejetos (esterco) do gado?",
+                alternativas: [
+                    "Descarta diretamente nos rios locais.",
+                    "Queima tudo para eliminar o volume produzido.",
+                    "Utiliza em biodigestores para produzir biofertilizante e biogás (energia)."
+                ],
+                correta: 2
+            }
+        ];
+
+        let indiceAtual = 0;
+        let placar = 0;
+
+        const perguntaTexto = document.getElementById("pergunta-texto");
+        const alternativasBox = document.getElementById("alternativas-box");
+        const btnProximo = document.getElementById("btn-proximo");
+        const resultadoBox = document.getElementById("resultado-box");
+        const perguntaBox = document.getElementById("pergunta-box");
+        const placarTexto = document.getElementById("placar-texto");
+
+        function iniciarQuiz() {
+            indiceAtual = 0;
+            placar = 0;
+            resultadoBox.classList.add("oculto");
+            perguntaBox.classList.remove("oculto");
+            mostrarPergunta();
+        }
+
+        function mostrarPergunta() {
+            redefinirEstado();
+            let q = perguntas[indiceAtual];
+            perguntaTexto.innerText = `${indiceAtual + 1}. ${q.pergunta}`;
+
+            q.alternativas.forEach((opcao, index) => {
+                const botao = document.createElement("button");
+                botao.innerText = opcao;
+                botao.classList.add("btn-opcao");
+                botao.addEventListener("click", () => selecionarAlternativa(botao, index, q.correta));
+                alternativasBox.appendChild(botao);
+            });
+        }
+
+        function redefinirEstado() {
+            btnProximo.classList.add("oculto");
+            while (alternativasBox.firstChild) {
+                alternativasBox.removeChild(alternativasBox.firstChild);
+            }
+        }
+
+        function selecionarAlternativa(botaoSelecionado, indexEscolhido, indexCorreto) {
+            const botoes = alternativasBox.querySelectorAll(".btn-opcao");
+            
+            botoes.forEach(b => b.disabled = true);
+
+            if (indexEscolhido === indexCorreto) {
+                botaoSelecionado.classList.add("correta");
+                placar++;
+            } else {
+                botaoSelecionado.classList.add("errada");
+                botoes[indexCorreto].classList.add("correta");
+            }
+
+            btnProximo.classList.remove("oculto");
+        }
+
+        btnProximo.addEventListener("click", () => {
+            indiceAtual++;
+            if (indiceAtual < perguntas.length) {
+                mostrarPergunta();
+            } else {
+                exibirResultado();
+            }
+        });
+
+        function exibirResultado() {
+            perguntaBox.classList.add("oculto");
+            btnProximo.classList.add("oculto");
+            resultadoBox.classList.remove("oculto");
+            placarTexto.innerText = `Você acertou ${placar} de ${perguntas.length} desafios!`;
+        }
+
+        function reiniciarQuiz() {
+            iniciarQuiz();
+        }
+
+        iniciarQuiz();
+    </script>
+</body>
+</html>
